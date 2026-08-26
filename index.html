@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo Card Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="rail">
+    <div class="brand"><b>PROMO CARDS</b><span>STUDIO</span></div>
+
+    <section class="group">
+      <h2>Release</h2>
+      <div class="field">
+        <label for="f-eyebrow">Label</label>
+        <input id="f-eyebrow" data-field="eyebrow" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-title">Title</label>
+        <input id="f-title" data-field="title" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-subtitle">Artists</label>
+        <input id="f-subtitle" data-field="subtitle" autocomplete="off">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-cta">CTA</label>
+          <input id="f-cta" data-field="cta" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-platform">Platform</label>
+          <input id="f-platform" data-field="platform" autocomplete="off">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-elapsed">Elapsed</label>
+          <input id="f-elapsed" data-field="elapsed" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-duration">Duration</label>
+          <input id="f-duration" data-field="duration" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-lyric">Lyric / pull-quote</label>
+        <textarea id="f-lyric" data-field="lyric" rows="3"></textarea>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Artwork</h2>
+      <div id="drop">
+        <b>Drop artwork</b>
+        or click to browse — square works best
+        <div style="margin-top:6px">Using <span id="art-name">none</span></div>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </section>
+
+    <section class="group">
+      <h2>Palette</h2>
+      <div id="themes"></div>
+    </section>
+
+    <section class="group">
+      <h2>Grain</h2>
+      <div class="slider">
+        <input type="range" id="grain" min="0" max="14" step="1" value="5">
+        <output id="grain-val">5</output>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Formats</h2>
+      <div id="formats"></div>
+    </section>
+
+    <section class="group">
+      <button class="btn btn-block" id="download-all">Download all PNGs</button>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-head">
+      <h1>PREVIEW</h1>
+      <p>Rendered at full export resolution — what you see is the PNG.</p>
+    </div>
+    <div id="grid"></div>
+    <p id="empty" hidden>No formats selected.</p>
+  </main>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="js/hero-embed.js"></script>
+<script src="js/brand.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

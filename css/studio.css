@@ -1,0 +1,225 @@
+/* Studio chrome. The cards themselves are drawn on canvas -- see js/templates.js */
+:root {
+  --woodsmoke: #0F1110;
+  --charcoal:  #2A2D2B;
+  --everglade: #1F3A2E;
+  --axolotl:   #4E6B4A;
+  --walnut:    #6B4F3A;
+  --shadow:    #8A6A4F;
+  --locust:    #A3B18A;
+  --cararra:   #EDECE8;
+
+  --rail: 344px;
+  --line: rgba(163, 177, 138, 0.16);
+  --font: Archivo, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--woodsmoke);
+  color: var(--cararra);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- layout ---------- */
+
+.app { display: grid; grid-template-columns: var(--rail) 1fr; min-height: 100vh; }
+
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--charcoal);
+  border-right: 1px solid var(--line);
+  padding: 22px 22px 40px;
+}
+
+.stage { padding: 26px 30px 80px; min-width: 0; }
+
+/* ---------- rail ---------- */
+
+.brand { display: flex; align-items: baseline; gap: 9px; margin-bottom: 22px; }
+.brand b { font-size: 17px; font-weight: 900; letter-spacing: 0.14em; }
+.brand span { font-size: 10px; letter-spacing: 0.18em; color: var(--locust); font-weight: 700; }
+
+.group { border-top: 1px solid var(--line); padding: 16px 0 6px; }
+.group:first-of-type { border-top: 0; padding-top: 0; }
+.group > h2 {
+  margin: 0 0 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--locust);
+  text-transform: uppercase;
+}
+
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--locust);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+.field input, .field textarea {
+  width: 100%;
+  background: var(--woodsmoke);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--cararra);
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 9px 11px;
+  resize: vertical;
+}
+.field input:focus, .field textarea:focus {
+  outline: 0;
+  border-color: var(--axolotl);
+  box-shadow: 0 0 0 2px rgba(78, 107, 74, 0.35);
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* themes */
+#themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--woodsmoke);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 9px;
+  cursor: pointer;
+  color: var(--cararra);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+}
+.swatch i { width: 11px; height: 18px; border-radius: 2px; display: block; }
+.swatch i + i { margin-left: -4px; }
+.swatch span { margin-left: 2px; font-weight: 600; }
+.swatch:hover { border-color: var(--axolotl); }
+.swatch.on { border-color: var(--locust); background: var(--everglade); }
+
+/* formats */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 2px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.check:hover { background: rgba(163, 177, 138, 0.07); }
+.check input { accent-color: var(--axolotl); width: 15px; height: 15px; }
+.check span { display: flex; flex-direction: column; line-height: 1.35; }
+.check b { font-weight: 600; font-size: 12.5px; }
+.check em { font-style: normal; font-size: 10.5px; color: var(--locust); }
+
+/* artwork drop */
+#drop {
+  border: 1px dashed rgba(163, 177, 138, 0.4);
+  border-radius: 8px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--locust);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+#drop:hover, #drop.over { border-color: var(--locust); background: rgba(163, 177, 138, 0.08); }
+#drop b { display: block; color: var(--cararra); font-size: 12.5px; font-weight: 700; }
+#art-name { color: var(--cararra); font-weight: 600; }
+
+/* grain slider */
+.slider { display: flex; align-items: center; gap: 10px; }
+.slider input { flex: 1; accent-color: var(--axolotl); }
+.slider output { font-size: 11px; color: var(--locust); min-width: 26px; text-align: right; }
+
+/* buttons */
+.btn {
+  background: var(--axolotl);
+  color: var(--cararra);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--everglade); border-color: var(--locust); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--locust); }
+.btn-ghost:hover { background: transparent; border-color: var(--locust); color: var(--cararra); }
+
+/* ---------- stage ---------- */
+
+.stage-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+.stage-head h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.05em; }
+.stage-head p { margin: 0; color: var(--locust); font-size: 12px; }
+
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+
+.card { margin: 0; background: var(--charcoal); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.card.is-tall { grid-row: span 2; }
+.card.is-wide { grid-column: span 2; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.card-head b { display: block; font-size: 12.5px; font-weight: 700; }
+.card-head span { display: block; font-size: 10.5px; color: var(--locust); margin-top: 2px; }
+.card-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+.card-shell { padding: 13px; background: var(--woodsmoke); }
+.card-shell canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+#empty { color: var(--locust); font-size: 13px; padding: 40px 0; }
+
+/* toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 20px);
+  background: var(--everglade);
+  border: 1px solid var(--locust);
+  color: var(--cararra);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+#toast.bad { background: var(--walnut); border-color: var(--shadow); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; }
+  .card.is-wide { grid-column: auto; }
+  .card.is-tall { grid-row: auto; }
+}
